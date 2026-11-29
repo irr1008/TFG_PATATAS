@@ -8,7 +8,8 @@
   radiación, y verificar el incremento con datos sintéticos.
 - Fecha de inicio planificada: 30/11/2026.
 - Fecha objetivo: 21/12/2026, reunión con los tutores.
-- Iteración en GitHub Projects: Sprint 5, del 30/11/2026 al 21/12/2026 (22 días).
+- Iteración en GitHub Projects: Sprint 5, del 30/11/2026 al 21/12/2026
+  (22 días).
 - Responsable: irr1008.
 - Milestone asociado: M4 - Ampliar el núcleo hidráulico con capa depósito y
   forzantes ambientales.
