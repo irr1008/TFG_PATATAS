@@ -78,10 +78,8 @@ La #16 continúa como auditoría de datos reales en el backlog.
 - Definición ambigua del depósito: hipótesis explícita en #23 y pregunta a
   los tutores.
 - Ley de demanda inadecuada a 5 minutos: documentar hipótesis y rango.
-- Menor capacidad que en el sprint 4: usar el margen y registrar cualquier
-  desviación sin reducir criterios.
-- Menor capacidad que en el sprint 4: usar el margen y registrar cualquier
-  desviación sin reducir criterios.
+- Menor capacidad horaria que en el sprint 4 (36 h frente a 60 h): usar el
+  margen, registrar cualquier desviación y no reducir los criterios.
 - Si la #25 se retrasa, replanificar la #27 antes de recortar la
   verificación de la #26.
 
