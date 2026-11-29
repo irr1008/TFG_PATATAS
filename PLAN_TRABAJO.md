@@ -80,11 +80,18 @@ Resultado del sprint 4:
 - La verificación es sintética: no constituye calibración ni validación
   con parcelas.
 
-Propuestas acordadas en la reunión del 27/11/2026, aún sin planificar como
-trabajo comprometido: aumentar el número de capas, añadir una capa final que
-actúe como depósito e incorporar temperatura y radiación del ambiente.
-Su planificación como sprint 5 está prevista para el fin de semana
-del 28 y 29/11/2026.
+Propuestas acordadas en la reunión del 27/11/2026: aumentar el número de
+capas, añadir una capa final que actúe como depósito e incorporar
+temperatura y radiación del ambiente. Se planifican como sprint 5, del
+30/11/2026 al 21/12/2026, fecha de la siguiente reunión con los tutores.
+El sprint incluye las issues #23 a #28, asociadas al milestone M4, y su
+planificación y seguimiento figuran en `docs/sprint-05.md`.
+
+Objetivo del sprint 5: núcleo hidráulico ampliado con más capas, una capa
+final a modo de depósito y demanda de extracción dependiente de
+temperatura y radiación sintéticas, verificado con datos sintéticos. No
+incluye calibración, validación con parcelas, meteorología real ni
+temperatura del suelo.
 
 La auditoría de datos reales continúa en #16. La meteorología de #11 y la
 ampliación Sentinel-2 de #12 permanecen en el backlog.
