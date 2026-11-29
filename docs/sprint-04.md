@@ -283,6 +283,10 @@ de esos datos no bloquean las pruebas sintéticas de este sprint.
   este documento conserva las fechas de planificación original. Las
   estimaciones en horas no se modifican.
 
+ - 30/11/2026: la iteración del sprint 4 en GitHub Projects se ajustó a
+  09/11/2026–27/11/2026 y se renombró «Sprint 4 - Núcleo hidráulico
+  verificable», para coincidir con este documento.
+
 El avance actual incluye el paso hidráulico completo, el ejecutor
 temporal, el balance global independiente, los escenarios 11.1 y 11.2,
 la comparación de cuatro resoluciones, un generador reproducible
