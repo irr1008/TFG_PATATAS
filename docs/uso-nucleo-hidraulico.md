@@ -8,6 +8,10 @@ completo (drenaje, transferencias, infiltración y extracción), el ejecutor
 temporal con balance global independiente y el generador de las tablas
 de verificación.
 
+Desde la versión 0.3 admite una última capa a modo de depósito, con salida
+inferior regulada y flujo ascendente opcional
+(`docs/diseño-ampliacion-nucleo-hidraulico.md`).
+
 El paquete no calibra parámetros. Su verificación es sintética y se
 describe en `docs/verificacion-nucleo-hidraulico.md`. La demostración
 reproducible está en `notebooks/05_demostracion_nucleo_hidraulico.ipynb`.
@@ -101,6 +105,32 @@ print(entradas.dt_h)
 Este ejemplo construye y consulta objetos.
 No aplica las entradas al estado ni simula un paso hidráulico.
 
+### Perfil con depósito
+
+```python
+from modelo_fisico.configuracion import (
+    Capa,
+    ConfiguracionPerfil,
+    ParametrosDeposito,
+)
+
+perfil = ConfiguracionPerfil(
+    capas=(
+        Capa(0.0, 0.2, 0.05, 0.25, 0.45, 6.0),
+        Capa(0.2, 0.6, 0.05, 0.25, 0.45, 12.0),
+    ),
+    f_max_mm_h=12.0,
+    deposito=ParametrosDeposito(
+        k_dep=0.0,
+        ascenso=True,
+        tau_asc_h=24.0,
+    ),
+)
+```
+
+Con `deposito=None` (valor por defecto) el comportamiento es el de la
+versión 0.1.
+
 ## 4. Campos y unidades
 
 ### Configuración
@@ -121,6 +151,19 @@ son booleanas e independientes.
 
 `tau_h=None` solo se admite cuando no es necesaria para la salida activa
 de esa capa. Cualquier escala proporcionada debe ser positiva y finita.
+
+### Depósito
+
+- `deposito`: `None` o `ParametrosDeposito`. Exige al menos dos capas.
+- `k_dep`: coeficiente de salida inferior, adimensional, entre 0 y 1.
+  DP = k_dep · D_pot,N. Con 1 la salida es libre y con 0 es nula.
+- `ascenso`: booleano; activa el flujo ascendente del depósito a la capa
+  situada encima.
+- `tau_asc_h`: escala temporal del ascenso, en h. Obligatoria con el
+  ascenso activo; positiva y finita.
+
+El depósito no admite extracción: la demanda de su capa debe ser 0.
+El flujo ascendente es interno y no aparece en el balance global.
 
 ### Estado
 
