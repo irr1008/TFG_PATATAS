@@ -4,6 +4,7 @@ Versión: 0.2 · Fecha: 08/11/2026.
 Revisión: precisión de validaciones, orden de evaluación y pruebas de convergencia.
 Estado: propuesta de implementación y protocolo de pruebas; no calibrado ni validado con parcelas.
 Documento relacionado: `especificación-modelo-físico.md`.
+Ampliación (versión 0.3): `diseño-ampliacion-nucleo-hidraulico.md`.
 
 ## 1. Objetivo
 
