@@ -11,6 +11,9 @@ de verificación.
 Desde la versión 0.3 admite una última capa a modo de depósito, con salida
 inferior regulada y flujo ascendente opcional
 (`docs/diseño-ampliacion-nucleo-hidraulico.md`).
+También puede calcular la extracción a partir de temperatura y radiación
+sintéticas (`ambiente` y `demanda` en `ejecutar_serie`). Es una ley
+simplificada de este proyecto: no es una ETo calibrada ni validada.
 
 El paquete no calibra parámetros. Su verificación es sintética y se
 describe en `docs/verificacion-nucleo-hidraulico.md`. La demostración
@@ -131,6 +134,30 @@ perfil = ConfiguracionPerfil(
 Con `deposito=None` (valor por defecto) el comportamiento es el de la
 versión 0.1.
 
+### Demanda ambiental
+
+```python
+from modelo_fisico.ambiente import EventoAmbiental
+from modelo_fisico.demanda import ParametrosDemanda
+from modelo_fisico.ejecutor import ejecutar_serie
+
+# estado: EstadoPerfil de cuatro capas con depósito.
+resultado = ejecutar_serie(
+    estado,
+    3600.0,
+    300.0,
+    eventos=(),
+    ambiente=(EventoAmbiental(0.0, 3600.0, 20.0, 600.0),),
+    demanda=ParametrosDemanda(pesos=(0.5, 0.3, 0.2, 0.0)),
+)
+
+print(resultado.demanda_ambiental_mm)
+print(resultado.demandas_no_satisfechas_mm)
+```
+
+Con `ambiente=None` y `demanda=None` se usan las extracciones prescritas,
+como en la versión 0.1.
+
 ## 4. Campos y unidades
 
 ### Configuración
@@ -164,6 +191,25 @@ de esa capa. Cualquier escala proporcionada debe ser positiva y finita.
 
 El depósito no admite extracción: la demanda de su capa debe ser 0.
 El flujo ascendente es interno y no aparece en el balance global.
+
+### Entradas ambientales y demanda
+
+- `temperatura_c`: temperatura media del aire en el intervalo, en °C.
+- `radiacion_w_m2`: radiación solar incidente media en el intervalo, en W/m².
+- `radiacion_mj_m2`: radiación acumulada, calculada como Rs · dt · 1e-6, en MJ/m².
+- `pesos`: reparto fijo entre capas, no negativo y con suma 1. Con depósito,
+  el peso de la última capa debe ser cero.
+- `c`: coeficiente de la ley, adimensional y positivo (0,61 en el caso base).
+- `presion_kpa`: presión atmosférica, en kPa (101,3 en el caso base).
+- `demanda_ambiental_mm`: demanda total E_dem del intervalo, en mm.
+
+Los eventos ambientales deben cubrir toda la ejecución y no solaparse.
+Un dato ausente se rechaza; no se sustituye por cero. Si la fuente da
+MJ/m² acumulados, conviértelos antes a W/m² medios (1e6 · Rs_int / dt).
+
+Con demanda ambiental no se admiten extracciones prescritas distintas
+de cero. La demanda no satisfecha se registra y no cuenta como salida
+de agua. La ley omite viento y humedad y no está calibrada.
 
 ### Estado
 
