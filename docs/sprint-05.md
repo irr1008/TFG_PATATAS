@@ -53,8 +53,8 @@ principal en estado En progreso.
 ## Base de diseño
 
 - `docs/especificación-modelo-físico.md`, versión 0.1.
-- `docs/diseño-nucleo-hidraulico.md`, versión 0.2, hasta que #23 publique
-  la versión 0.3.
+- `docs/diseño-nucleo-hidraulico.md`, versión 0.2.
+- `docs/diseño-ampliacion-nucleo-hidraulico.md`, versión 0.3, publicado el 16/12/2026 en la #23.
 - `docs/registro-reunion-27-11-2026.md`.
 
 ## Incremento esperado
@@ -120,6 +120,14 @@ constituye evidencia del trabajo del sprint 5.
 - 30/11/2026 a 15/12/2026: sin commits en el repositorio. Los avances
   del sprint se realizaron en local durante el periodo de exámenes y no
   son verificables desde el repositorio hasta su publicación.
+- 16/12/2026: completada la #23. Se publica el diseño v0.3 de la ampliación
+  (`docs/diseño-ampliacion-nucleo-hidraulico.md`), con el perfil de cuatro
+  capas, el depósito con salida regulada por k_dep y ascenso con escala
+  tau_asc, y la demanda con temperatura y radiación. Los criterios de los
+  escenarios 11.4 y 11.7 se corrigieron tras simular el esquema, que es
+  exacto en esos casos. El diseño se enlaza desde el diseño v0.2 y el
+  glosario se actualiza con las variables nuevas. Las decisiones del
+  responsable se contrastarán con los tutores el 21/12/2026.
 
 ## Revisión
 
