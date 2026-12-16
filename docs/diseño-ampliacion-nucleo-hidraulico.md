@@ -266,8 +266,10 @@ DP(t) = 0. S1 + S2 = 198 mm en todo instante.
 
 A las 24 h: S1 = 50,439575 mm y S2 = 147,560425 mm.
 
-Criterios: DP = 0, residual global dentro de tolerancia y error decreciente
-al reducir el paso de 300 a 37,5 s.
+Criterios: DP = 0, S1 + S2 = 198 mm y error absoluto <= 1e-9 mm respecto
+a la referencia con los cuatro pasos. El esquema es exacto en este caso
+porque cada flujo es una relajación aislada; no se exige reducción del
+error con el paso.
 
 ### 10.3. Escenario 11.5: cuatro capas sin forzantes
 
@@ -308,7 +310,9 @@ A las 24 h: Delta_theta = 0,073576, theta_1 = 0,184283 (S1 = 36,857 mm) y
 theta_2 = 0,257859 (S2 = 103,143 mm).
 
 Criterios: S1 + S2 = 140 mm en todo instante, residual global dentro de
-tolerancia y error decreciente al reducir el paso de 300 a 37,5 s.
+tolerancia y error absoluto <= 1e-9 mm respecto a la referencia con los
+cuatro pasos. El esquema es exacto en este caso por ser una relajación
+aislada.
 
 Los umbrales de 11.4 a 11.7 se fijan aquí, antes de ejecutar. Un fallo se
 investiga; no se cambia el umbral solo para aprobarlo.
