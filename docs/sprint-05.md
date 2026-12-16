@@ -84,9 +84,46 @@ La #16 continúa como auditoría de datos reales en el backlog.
 - Si la #25 se retrasa, replanificar la #27 antes de recortar la
   verificación de la #26.
 
+## Estado del repositorio al 16/12/2026
+
+Entre el 30/11/2026 y el 15/12/2026 el repositorio no recibió commits
+(el último es del 29/11/2026, `5156e69`). Las issues #23 a #28 siguen
+abiertas y no hay código, pruebas ni notebooks nuevos respecto al sprint 4.
+
+El trabajo del sprint se realizó en local durante ese periodo, sin subir
+commits ni evidencias intermedias, y se publica a partir del 16/12/2026.
+
+Por ello no existen registros de ejecución anteriores a la publicación.
+Las fechas efectivas de cada tarea y su fuente (fechas de modificación de
+archivos, historial local u otra) se registrarán en las issues y en
+Projects.
+
+### Comprobación de partida
+
+El 30/11/2026 se ejecutó la suite desde una copia limpia sobre el commit
+5156e69 (último de `main`): 443 pruebas superadas, código de salida 0,
+con Python 3.13.18 y pytest 8.4.2.
+
+El generador de verificación produjo los 12 CSV y registró ese mismo
+commit. Los ocho balances globales cumplen su tolerancia. En el escenario
+11.1, la diferencia máxima de theta entre 75 y 37,5 s es 8,45e-06 m³/m³ y
+las diferencias de RO y DP acumulados son 0. En el escenario 11.2, el
+error máximo de theta de la capa inferior pasa de 1,05e-04 a 1,30e-05
+m³/m³ al reducir el paso de 300 a 37,5 s.
+
+Esta comprobación corresponde al núcleo v0.1 del sprint 4. Es la
+referencia para comprobar que el trabajo del sprint 5 no la altera y no
+constituye evidencia del trabajo del sprint 5.
+
 ## Seguimiento de ejecución
 
-Pendiente de iniciar.
+- 30/11/2026 a 15/12/2026: sin commits en el repositorio. Los avances
+  del sprint se realizaron en local durante el periodo de exámenes y no
+  son verificables desde el repositorio hasta su publicación.
+
+- 16/12/2026: comprobación de partida del sprint 5 sobre 5156e69
+  (443 pruebas superadas). El trabajo realizado en local aún no estaba
+  publicado en este momento.
 
 ## Revisión
 
@@ -98,4 +135,9 @@ Pendiente.
 
 ## Evidencias
 
-Pendiente.
+- Comprobación de partida: 443 pruebas superadas sobre 5156e69 el
+  30/11/2026, con Python 3.13.18 y pytest 8.4.2. Notebook de trabajo de
+  Colab conservado fuera del repositorio.
+- Evidencias del trabajo del sprint 5: pendientes de registrar tras su
+  publicación, con el commit, la fecha, el número de pruebas y las
+  versiones.
