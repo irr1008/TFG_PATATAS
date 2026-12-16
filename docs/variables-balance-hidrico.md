@@ -2,6 +2,7 @@
 
 Issue #8 · Sprint 3 · Fecha: 27, 28 y 29/10/2026
 Estado: versión completa, pendiente de contraste con los tutores en la revisión del 06/11/2026.
+Actualización del 16/12/2026 (issue #23): sección 11, variables de la ampliación v0.3 del núcleo hidráulico.
 Fuentes: documento de especificación técnica del motor mejorado, motor de referencia v14 (análisis en `docs/analisis-motor-referencia.md`), artículo de Saxton y Rawls (2006) y guía FAO-56 ([Allen et al., 1998](https://www.fao.org/4/X0490E/x0490e00.htm)). Los documentos del profesorado no se incluyen en el repositorio.
 
 ## 1. Convenciones
@@ -135,4 +136,25 @@ La lámina óptima que devuelve el motor mejorado es L_r.
 | Decisión | 7 | 0 | 6 | 1 |
 | Total | 45 | 3 | 24 | 18 |
 
-No hay variables sintéticas. Los datos pendientes dependen de los tutores (#13), de la elección de la fuente meteorológica (#10) y de la descarga de datos (#11).
+Las variables de la sección 11 son sintéticas y no se cuentan en esta tabla. Los datos pendientes dependen de los tutores (#13), de la elección de la fuente meteorológica (#10) y de la descarga de datos (#11).
+
+## 11. Variables de la ampliación del núcleo hidráulico (v0.3)
+
+Definidas en `docs/diseño-ampliacion-nucleo-hidraulico.md`. Son valores de prueba del núcleo sintético; no proceden de parcelas. El núcleo trabaja en m³/m³ (1 m³/m³ equivale a 100 % vol.) y en mm por intervalo.
+
+| Variable | Símbolo | Unidad | Definición | Fuente | Frecuencia | Tipo | Estado |
+|---|---|---|---|---|---|---|---|
+| Coeficiente de salida inferior del depósito | k_dep | Adimensional | Entre 0 y 1; DP = k_dep · D_pot,N | Decisión del proyecto (§4.2) | Constante | Sintética | k_dep = 0 por decisión del 16/12/2026 |
+| Escala temporal del ascenso | tau_asc | h | Positiva y finita | Decisión del proyecto (§4.3) | Constante | Sintética | 24 h en las pruebas |
+| Agua de igualación de humedades | F_eq | mm | Agua que igualaría theta del depósito y de la capa N-1 | Diseño v0.3 (§4.3) | Por intervalo | Derivada | Sin validar |
+| Flujo ascendente | F_asc | mm por intervalo | Del depósito a la capa N-1; flujo interno | Diseño v0.3 (§4.3) | Por intervalo | Derivada | Sin validar |
+| Temperatura media del aire en el intervalo | T | °C | Valor medio durante el intervalo; distinta de la media diaria de la sección 4 | Entrada sintética | Por intervalo | Sintética | Sin datos reales |
+| Radiación solar media en el intervalo | Rs | W/m² | Mayor o igual que 0 | Entrada sintética | Por intervalo | Sintética | Sin datos reales |
+| Radiación acumulada del intervalo | Rs_int | MJ m⁻² | Rs · dt · 10⁻⁶; distinta de la R_s diaria de la sección 4 | Derivada de Rs | Por intervalo | Derivada | Sin validar |
+| Coeficiente de la ley de demanda | c | Adimensional | 0,61, tipo Makkink | Decisión del proyecto (§5.2) | Constante | Sintética | Sin calibrar |
+| Demanda evaporativa del intervalo | E_dem | mm por intervalo | max(0, c · Δ/(Δ+γ) · 0,408 · Rs_int) | Diseño v0.3 (§5.2) | Por intervalo | Derivada | No es una ETo calibrada |
+| Peso de reparto de la demanda | w_j | Adimensional | Mayor o igual que 0; suma 1; cero en el depósito | Decisión del proyecto (§6) | Constante | Sintética | Pesos de prueba |
+| Demanda solicitada por capa | U_j | mm por intervalo | w_j · E_dem | Diseño v0.3 (§6) | Por intervalo | Derivada | Igual que X_dem,j de la justificación |
+| Humedad de la observación de 0 a 25 cm | theta_0-25 | m³/m³ | (S_1 + S_2) / (1000 · 0,25) | Diseño v0.3 (§3) | Por intervalo | Derivada | Sin comparar con sondas |
+
+En el caso sintético, la presión es P = 101,3 kPa y γ = 0,0674 kPa °C⁻¹; no se usa la altitud de ninguna parcela.
