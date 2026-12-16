@@ -121,10 +121,6 @@ constituye evidencia del trabajo del sprint 5.
   del sprint se realizaron en local durante el periodo de exámenes y no
   son verificables desde el repositorio hasta su publicación.
 
-- 16/12/2026: comprobación de partida del sprint 5 sobre 5156e69
-  (443 pruebas superadas). El trabajo realizado en local aún no estaba
-  publicado en este momento.
-
 ## Revisión
 
 Pendiente.
