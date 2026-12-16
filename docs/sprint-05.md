@@ -142,6 +142,21 @@ constituye evidencia del trabajo del sprint 5.
   de paso completo con balance de masa.
   La verificación es sintética: no constituye calibración ni validación
   con parcelas.
+- 16/12/2026: completada la #25. Se implementan las entradas ambientales
+  por intervalo (`ambiente.py`), la demanda de extracción dependiente de
+  temperatura y radiación sintéticas con su reparto por capas
+  (`demanda.py`) y su integración en el ejecutor temporal, con la división
+  de la malla en los cambios ambientales y el rechazo de datos ausentes.
+  La demanda no satisfecha se registra y no cuenta como salida de agua.
+  Con los forzantes desactivados el comportamiento es el de la versión 0.1.
+  Ejecución en Colab sobre cbb4f84: 549 pruebas superadas (495 previas y
+  54 nuevas), código de salida 0, con Python 3.13.18 y pytest 8.4.2.
+  Los escenarios 11.1 y 11.2 reproducen los resultados de partida:
+  diferencia máxima de theta de 8,45116e-06 en el 11.1 y error máximo de
+  theta2 de 1,045290e-04 con paso de 300 s en el 11.2. Las pruebas nuevas
+  incluyen el escenario 11.6 con cuatro resoluciones temporales.
+  La ley es un cierre simplificado de este proyecto, no una ETo calibrada
+  ni validada con observaciones.
 
 ## Revisión
 
