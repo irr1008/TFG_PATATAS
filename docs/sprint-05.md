@@ -128,6 +128,20 @@ constituye evidencia del trabajo del sprint 5.
   exacto en esos casos. El diseño se enlaza desde el diseño v0.2 y el
   glosario se actualiza con las variables nuevas. Las decisiones del
   responsable se contrastarán con los tutores el 21/12/2026.
+- 16/12/2026: completada la #24. Se implementan la capa depósito
+  (`ParametrosDeposito`, drenaje inferior con k_dep), el flujo ascendente
+  desde el depósito (`ascenso.py`) y la validación de que el depósito no
+  admite extracción. Con el depósito desactivado el comportamiento es el
+  de la versión 0.1.
+  Ejecución en Colab sobre 82cea7f: 495 pruebas superadas (443 previas y
+  52 nuevas), código de salida 0, con Python 3.13.18 y pytest 8.4.2.
+  Los escenarios 11.1 y 11.2 reproducen los resultados de partida:
+  diferencia máxima de theta de 8,45116e-06 en el 11.1 y error máximo de
+  theta2 de 1,045290e-04 con paso de 300 s en el 11.2. Las pruebas nuevas
+  incluyen los escenarios 11.4 y 11.7 con referencia analítica y una serie
+  de paso completo con balance de masa.
+  La verificación es sintética: no constituye calibración ni validación
+  con parcelas.
 
 ## Revisión
 
