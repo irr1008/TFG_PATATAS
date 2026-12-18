@@ -157,6 +157,22 @@ constituye evidencia del trabajo del sprint 5.
   incluyen el escenario 11.6 con cuatro resoluciones temporales.
   La ley es un cierre simplificado de este proyecto, no una ETo calibrada
   ni validada con observaciones.
+- 18/12/2026: completada la #26. Se añade el generador reproducible
+  de la verificación del núcleo ampliado
+  (`modelo_fisico.verificacion_ampliada`) con los escenarios 11.4 a
+  11.7 en cuatro resoluciones temporales, sus pruebas y la sección 13
+  del informe de verificación.
+  Ejecución sobre 3522748: 559 pruebas superadas (549 previas y 10
+  nuevas) con Python 3.13.18, 3.12.3 y 3.11.18, código de salida 0,
+  21 CSV y commit coincidente. Las dieciséis ejecuciones cierran su
+  balance global (residual inferior a 8,3e-13 mm). Los escenarios 11.4
+  y 11.7 coinciden con su referencia analítica (error inferior a
+  1e-12 mm), el 11.5 cumple sus criterios (7,916e-5 m³/m³ entre 75 y
+  37,5 s) y el 11.6 reproduce la demanda acumulada. Los escenarios 11.1
+  y 11.2 de v0.1 siguen reproduciéndose.
+  El 11.5 no ejercita el depósito (RO, DP y ascenso nulos).
+  La verificación es numérica y sintética: no constituye calibración
+  ni validación con parcelas.
 
 ## Revisión
 
