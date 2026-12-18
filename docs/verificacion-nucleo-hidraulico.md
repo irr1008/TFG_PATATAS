@@ -430,3 +430,117 @@ Completado después de esta verificación:
 Pendiente fuera de esta tarea:
 
 - Revisión y cierre del sprint en la #22.
+
+## 13. Núcleo ampliado (diseño v0.3)
+
+Fecha de comprobación: 18/12/2026.
+
+Estado: verificación numérica con escenarios sintéticos.
+No constituye calibración ni validación con parcelas reales.
+
+### 13.1. Versión y entorno comprobados
+
+- Commit del código verificado:
+  35227487fd80bc582f2a3f865619f920de71210b.
+- Python 3.13.18 y pytest 8.4.2 en Google Colab: 559 pruebas
+  superadas (549 previas y 10 nuevas) en 27,64 s; código de salida 0.
+- Python 3.11.18 y Python 3.12.3, en entornos creados con uv:
+  559 pruebas superadas en cada uno (25,89 s y 28,65 s);
+  código de salida 0.
+- Generación de tablas: 21 CSV no vacíos y commit.txt, mediante
+  `python -m modelo_fisico.verificacion_ampliada --salida resultados`.
+- El commit registrado en los resultados coincide con el del
+  repositorio.
+
+Los tiempos son observaciones de esta sesión, no criterios.
+El notebook de evidencia se conserva con sus salidas y no se publica.
+El generador de la versión 0.1 no se modifica: los escenarios
+11.1 y 11.2 siguen generándose con modelo_fisico.verificacion_temporal.
+
+### 13.2. Escenarios
+
+Los parámetros son sintéticos (diseño v0.3, secciones 3 y 10).
+Pasos nominales: 300, 150, 75 y 37,5 s. Duración: 24 h.
+
+| Escenario | Configuración | Criterio |
+|---|---|---|
+| 11.4 | Dos capas, depósito cerrado (k_dep = 0), sin ascenso | Referencia analítica, error ≤ 1e-9 mm |
+| 11.5 | Cuatro capas, depósito, ascenso, riego de 6 mm/h durante 2 h | Diferencia entre 75 y 37,5 s |
+| 11.6 | Cuatro capas, T = 20 °C, Rs sinusoidal, sin aportes | Demanda de 3,736653 mm ± 1e-6 mm |
+| 11.7 | Dos capas, solo ascenso | Referencia analítica, error ≤ 1e-9 mm |
+
+### 13.3. Balance independiente
+
+El residual global se calcula como en la sección 5, con estados
+extremos y flujos acumulados. El ascenso es interno y no aparece en el
+balance global.
+
+En las dieciséis ejecuciones el valor absoluto del residual global es
+inferior a 8,3e-13 mm. Las tolerancias globales se sitúan entre
+2,88e-7 y 2,30e-6 mm. Todas las ejecuciones cumplen su tolerancia.
+No se corrigen estados ni flujos para forzar el cierre.
+
+### 13.4. Escenarios 11.4 y 11.7
+
+| Paso (s) | Error máximo 11.4 (mm) | Error máximo 11.7 (mm) |
+|---:|---:|---:|
+| 300 | 1,137e-13 | 7,105e-14 |
+| 150 | 1,990e-13 | 1,563e-13 |
+| 75 | 4,263e-13 | 1,705e-13 |
+| 37,5 | 6,253e-13 | 1,421e-13 |
+
+Todos los errores cumplen el umbral de 1e-9 mm. En el 11.4 el
+drenaje inferior acumulado es cero. Los esquemas son exactos en estos
+casos porque cada flujo es una relajación aislada: no se espera
+reducción del error con el paso.
+
+### 13.5. Escenario 11.5
+
+| Comparación | Diferencia máxima de theta (m³/m³) |
+|---|---:|
+| 300 y 150 s | 3,179e-4 |
+| 150 y 75 s | 1,585e-4 |
+| 75 y 37,5 s | 7,916e-5 |
+| 300 y 37,5 s | 5,556e-4 |
+
+Criterios entre 75 y 37,5 s: theta 7,916e-5 ≤ 1e-4 m³/m³; diferencia
+de RO total 0 ≤ 0,01 mm; diferencia de DP total 0 ≤ 0,01 mm. Todos
+cumplen.
+
+La diferencia de theta se reduce aproximadamente a la mitad al dividir
+el paso por dos, compatible con primer orden temporal en este
+escenario. El margen frente al umbral es del 21 %.
+
+Limitación: con el riego del escenario, la capa 1 cede unos 7 mm a la
+capa 2 y las capas 3 y 4 no cambian (70 y 80 mm). RO, DP y ascenso son
+cero, de modo que las comparaciones de RO y DP no ejercitan el depósito.
+El escenario 11.6 sí produce ascenso.
+
+### 13.6. Escenario 11.6
+
+La demanda solicitada acumulada es 3,736653 mm con los cuatro pasos
+(error absoluto 4,27e-7 mm, umbral 1e-6 mm) y la radiación diaria es
+22,0016 MJ/m². La demanda no satisfecha es cero y ninguna capa baja de
+S_min. El ascenso acumulado con paso de 300 s es 0,154936 mm.
+
+Este escenario no ejercita la demanda no satisfecha: su comportamiento
+se comprueba con la prueba determinista del caso O.
+
+### 13.7. Compatibilidad con la versión 0.1
+
+Con el depósito, el ascenso y la demanda ambiental desactivados, los
+escenarios 11.1 y 11.2 dan los resultados de partida: diferencia máxima
+de theta de 8,45116e-06 m³/m³ en el 11.1 y error máximo de theta de la
+capa inferior de 1,045290e-04 m³/m³ con 300 s en el 11.2.
+
+### 13.8. Limitaciones
+
+- Parámetros, estados y entradas sintéticos.
+- Sin calibración ni comparación con parcelas reales.
+- k_dep y tau_asc no son parámetros medidos; no hay nivel freático ni
+  ascenso capilar real.
+- La ley de demanda omite viento y humedad, no está calibrada y su
+  aplicación a intervalos de 5 minutos es una hipótesis.
+- Dos referencias analíticas (11.4 y 11.7) son relajaciones aisladas.
+- El escenario 11.5 no ejercita el depósito lleno ni el ascenso.
+- Un cierre de masa no basta para aceptar un paso temporal.
