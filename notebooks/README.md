@@ -102,6 +102,29 @@ escenarios 11.1 y 11.2 del diseño con el paquete `modelo_fisico` y
 representa los resultados con figuras y tablas. No duplica las ecuaciones
 del núcleo: importa el paquete del repositorio.
 
+### Cómo ejecutarlo
+
+1. Abre el notebook en Google Colab desde GitHub.
+2. Ejecuta todas las celdas en orden. La primera clona o actualiza el
+   repositorio y añade `src` a la ruta de importación.
+
+### Resultados generados
+
+- Las figuras se guardan en `/content/figuras_demostracion`.
+- Las tablas CSV y `commit.txt` se guardan en
+  `/content/resultados_demostracion`.
+
+Para regenerar solo las tablas, sin notebook:
+
+    python -m modelo_fisico.verificacion_temporal --salida resultados_verificacion
+
+### Alcance
+
+Los parámetros, estados y entradas son sintéticos. El ejemplo no
+representa una parcela calibrada ni constituye una recomendación de
+riego. Las limitaciones completas están en
+`docs/verificacion-nucleo-hidraulico.md`.
+
 ## Demostración del núcleo hidráulico ampliado
 
 El notebook `06_demostracion_nucleo_ampliado.ipynb` ejecuta los
@@ -117,20 +140,12 @@ demostración de la versión 0.1 sigue en el notebook 05.
 2. Ejecuta todas las celdas en orden. La primera clona o actualiza el
    repositorio y añade `src` a la ruta de importación.
 
+### Resultados generados
+
 Las figuras se guardan en `/content/figuras_demostracion_ampliada`. Para
 regenerar solo las tablas, sin notebook:
 
     python -m modelo_fisico.verificacion_ampliada --salida resultados_verificacion_ampliada
-
-### Resultados generados
-
-- Las figuras se guardan en `/content/figuras_demostracion`.
-- Las tablas CSV y `commit.txt` se guardan en
-  `/content/resultados_demostracion`.
-
-Para regenerar solo las tablas, sin notebook:
-
-    python -m modelo_fisico.verificacion_temporal --salida resultados_verificacion
 
 ### Alcance
 
