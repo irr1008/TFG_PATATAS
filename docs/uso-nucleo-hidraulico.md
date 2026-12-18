@@ -16,9 +16,11 @@ sintéticas (`ambiente` y `demanda` en `ejecutar_serie`). Es una ley
 simplificada de este proyecto: no es una ETo calibrada ni validada.
 
 El paquete no calibra parámetros. Su verificación es sintética y se
-describe en `docs/verificacion-nucleo-hidraulico.md`. Las demostraciones 
-reproducibles están en `notebooks/05_demostracion_nucleo_hidraulico.ipynb` (versión 0.1) 
-y `notebooks/06_demostracion_nucleo_ampliado.ipynb` (depósito, ascenso y demanda ambiental).
+describe en `docs/verificacion-nucleo-hidraulico.md`. Las demostraciones
+reproducibles están en
+`notebooks/05_demostracion_nucleo_hidraulico.ipynb` (versión 0.1) y
+`notebooks/06_demostracion_nucleo_ampliado.ipynb` (depósito, ascenso y
+demanda ambiental).
 
 El núcleo no necesita Drive, APIs, credenciales ni datos privados.
 
