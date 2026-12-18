@@ -2,8 +2,8 @@
 
 Los notebooks se ejecutan en Google Colab. Los datos (geometrías de parcelas,
 CSV generados y resultados) se guardan en Google Drive y no forman parte de
-este repositorio. La excepción es el notebook 05, que usa solo datos
-sintéticos y no necesita Drive.
+este repositorio. Las excepciones son los notebooks 05 y 06, que usan solo datos
+sintéticos y no necesitan Drive.
 
 ## Notebooks y estado en el repositorio
 
@@ -14,6 +14,7 @@ sintéticos y no necesita Drive.
 | `01_Exploracion_inicial_datos_sentinel-2` | Parte 1: estructura de los CSV de las cuatro parcelas. Parte 2: ejemplo previo con maíz de 2018. Parte 3: evolución temporal de NDVI, NDRE, NDMI y EVI | Publicado |
 | `04_analisis_historico_sondas` | Analiza el histórico de sondas de humedad del suelo: estructura, frecuencia de lectura, huecos, calidad, solape con el periodo del estudio y episodios candidatos de subida. Lee el histórico de una carpeta privada de Drive y sustituye los identificadores de las sondas por alias | Publicado, sin salidas y sin identificadores |
 | `05_demostracion_nucleo_hidraulico` | Demostración sintética reproducible del núcleo hidráulico: ejecuta los escenarios 11.1 y 11.2 con el paquete `modelo_fisico`, y muestra figuras, tablas de balance y errores frente a la referencia analítica. No usa datos privados, Drive ni claves | Publicado, sin salidas |
+| `06_demostracion_nucleo_ampliado` | Demostración sintética reproducible del núcleo ampliado: ejecuta los escenarios 11.4 a 11.7 (cuatro capas, depósito, ascenso y demanda ambiental) con el paquete `modelo_fisico`, y muestra figuras, balances y errores frente a las referencias analíticas. No usa datos privados, Drive ni claves | Publicado, sin salidas |
 
 ## Orden de ejecución
 
@@ -30,12 +31,15 @@ sintéticos y no necesita Drive.
 5. `05_demostracion_nucleo_hidraulico`: independiente de los anteriores. No
    usa Drive, datos privados ni claves, y obtiene el paquete `modelo_fisico`
    clonando el repositorio.
+6. `06_demostracion_nucleo_ampliado`: independiente de los anteriores. No
+   usa Drive, datos privados ni claves, y obtiene el paquete `modelo_fisico`
+   clonando el repositorio.
 
 ## Cómo ejecutarlos
 
 1. Abre el notebook en Colab y ejecuta las celdas en orden.
-2. Autoriza el acceso a Drive cuando Colab lo pida (no hace falta en el
-   notebook 05). Los notebooks usan la carpeta de trabajo `TFG_PATATAS_TRABAJO` de tu Drive.
+2. Autoriza el acceso a Drive cuando Colab lo pida (no hace falta en los
+   notebooks 05 y 06). Los notebooks usan la carpeta de trabajo `TFG_PATATAS_TRABAJO` de tu Drive.
 3. Antes de ejecutar el notebook 02, copia `datos_parcelas_privados_ejemplo.py`
    con el nombre `datos_parcelas_privados.py` en `TFG_PATATAS_TRABAJO/privado`
    de tu Drive y sustituye los valores ficticios por los reales (municipio,
@@ -68,6 +72,7 @@ sintéticos y no necesita Drive.
 | Tablas y figuras del análisis del histórico de sondas | `TFG_PATATAS_TRABAJO/resultados/analisis_historico_sondas` |
 | Histórico de sondas y correspondencia entre identificadores y alias | `TFG_PATATAS_TRABAJO/privado` (no se sube a GitHub) |
 | Figuras y tablas de la demostración (notebook 05) | `/content` de la sesión de Colab, no en Drive; se pierden al cerrar la sesión |
+| Figuras de la demostración del núcleo ampliado (notebook 06) | `/content/figuras_demostracion_ampliada` de la sesión de Colab, no en Drive; se pierden al cerrar la sesión |
 
 ## Datos privados de las parcelas
 
@@ -84,7 +89,7 @@ proyecto de Earth Engine.
 ## Requisitos
 
 - Cuenta de Google con acceso a Drive y a Google Earth Engine (no necesaria
-  para el notebook 05).
+  para los notebooks 05 y 06).
 - Dependencias en `requirements.txt`, probadas en Colab con Python 3.13.16. En
   Colab la mayoría ya están instaladas; los notebooks 02 y 03 instalan
   `shapely` y `earthengine-api` en celdas propias.
@@ -97,11 +102,25 @@ escenarios 11.1 y 11.2 del diseño con el paquete `modelo_fisico` y
 representa los resultados con figuras y tablas. No duplica las ecuaciones
 del núcleo: importa el paquete del repositorio.
 
+## Demostración del núcleo hidráulico ampliado
+
+El notebook `06_demostracion_nucleo_ampliado.ipynb` ejecuta los
+escenarios 11.4 a 11.7 del diseño v0.3 con el paquete `modelo_fisico` y
+representa humedad por capa, depósito, entradas ambientales, flujos,
+balances y errores. No duplica las ecuaciones del núcleo: importa el
+paquete y las funciones de `modelo_fisico.verificacion_ampliada`. La
+demostración de la versión 0.1 sigue en el notebook 05.
+
 ### Cómo ejecutarlo
 
 1. Abre el notebook en Google Colab desde GitHub.
 2. Ejecuta todas las celdas en orden. La primera clona o actualiza el
    repositorio y añade `src` a la ruta de importación.
+
+Las figuras se guardan en `/content/figuras_demostracion_ampliada`. Para
+regenerar solo las tablas, sin notebook:
+
+    python -m modelo_fisico.verificacion_ampliada --salida resultados_verificacion_ampliada
 
 ### Resultados generados
 
@@ -115,10 +134,10 @@ Para regenerar solo las tablas, sin notebook:
 
 ### Alcance
 
-Los parámetros, estados y entradas son sintéticos. El ejemplo no
-representa una parcela calibrada ni constituye una recomendación de
-riego. Las limitaciones completas están en
-`docs/verificacion-nucleo-hidraulico.md`.
+Los parámetros, estados y entradas son sintéticos. La ley de demanda es
+un cierre simplificado, no una ETo calibrada ni validada, y `k_dep` y
+`tau_asc` no son parámetros medidos. Las limitaciones completas están en
+la sección 13 de `docs/verificacion-nucleo-hidraulico.md`.
 
 ## Documentación relacionada
 
@@ -129,5 +148,6 @@ riego. Las limitaciones completas están en
 - `docs/analisis-historico-sondas.md`: análisis del histórico de sondas
   (notebook 04).
 - `docs/verificacion-nucleo-hidraulico.md`: verificación del núcleo
-  hidráulico (notebook 05).
+  hidráulico (notebooks 05 y 06).
+- `docs/diseño-ampliacion-nucleo-hidraulico.md`: diseño v0.3 del núcleo ampliado.
 
