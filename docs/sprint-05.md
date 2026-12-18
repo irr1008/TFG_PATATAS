@@ -173,6 +173,22 @@ constituye evidencia del trabajo del sprint 5.
   El 11.5 no ejercita el depósito (RO, DP y ascenso nulos).
   La verificación es numérica y sintética: no constituye calibración
   ni validación con parcelas.
+- 18/12/2026: completada la #27. Se publica la demostración sintética
+  del núcleo ampliado (`notebooks/06_demostracion_nucleo_ampliado.ipynb`),
+  sin salidas, que ejecuta los escenarios 11.4 a 11.7 importando el
+  paquete y las funciones de `modelo_fisico.verificacion_ampliada`, sin
+  duplicar sus ecuaciones. La demostración de la versión 0.1 se conserva
+  en el notebook 05. Se actualizan `notebooks/README.md` y
+  `docs/uso-nucleo-hidraulico.md`.
+  Ejecución desde GitHub en una sesión nueva de Colab sobre 3e5ef43:
+  dieciséis ejecuciones con balance global dentro de tolerancia (residual
+  inferior a 8,3e-13 mm), escenarios 11.4 y 11.7 con error inferior a
+  1e-12 mm, 11.5 con 7,916e-5 m³/m³ entre 75 y 37,5 s y 11.6 con la
+  demanda acumulada de 3,736653 mm. Los resultados coinciden con la
+  sección 13 del informe de verificación.
+  El 11.5 no ejercita el depósito (RO, DP y ascenso nulos). Los
+  parámetros y resultados son sintéticos: no constituye calibración ni
+  validación con parcelas.
 
 ## Revisión
 
