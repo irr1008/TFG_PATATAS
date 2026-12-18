@@ -1,9 +1,8 @@
 # Verificación del núcleo hidráulico
 
 Fecha de comprobación: 25/11/2026.
-
 Actualizado el 27/11/2026 para reflejar la demostración de la #21.
-
+Ampliado el 18/12/2026 con la verificación del núcleo ampliado (sección 13).
 Estado: verificación numérica con escenarios sintéticos.
 No constituye calibración ni validación con parcelas reales.
 
@@ -390,6 +389,11 @@ No se presupone su publicación en el repositorio.
 La demostración publicada se ejecutó desde GitHub, en una sesión nueva de Colab, sobre 198d896, con los mismos resultados que recoge este informe.
 
 ## 11. Limitaciones
+
+Estas limitaciones corresponden al núcleo de la versión 0.1 verificado en
+las secciones 1 a 10. Las dos últimas <<Sin temperatura ni radiación>> y
+<<Sin capa final que actúe como depósito>>) se abordan en la ampliación
+v0.3, cuya verificación y limitaciones están en la sección 13.
 
 - Parámetros, estados y entradas sintéticos.
 - Sin calibración ni comparación con parcelas reales.
