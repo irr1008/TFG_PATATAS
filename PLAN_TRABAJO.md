@@ -58,8 +58,8 @@ Pendiente de la fase 1:
   discrepancias y confirmación de riegos aplicados.
 
 La fase 2 (modelo físico) cuenta con un núcleo hidráulico v0.1, implementado
-y verificado con datos sintéticos en el sprint 4. No está calibrado ni
-validado con parcelas.
+y verificado con datos sintéticos en el sprint 4, ampliado a v0.3 en el
+sprint 5. No está calibrado ni validado con parcelas.
 
 El sprint 3 se cerró anticipadamente el 08/11/2026 tras el cambio de enfoque
 de la reunión del 06/11.
@@ -80,18 +80,28 @@ Resultado del sprint 4:
 - La verificación es sintética: no constituye calibración ni validación
   con parcelas.
 
-Propuestas acordadas en la reunión del 27/11/2026: aumentar el número de
-capas, añadir una capa final que actúe como depósito e incorporar
-temperatura y radiación del ambiente. Se planifican como sprint 5, del
-30/11/2026 al 21/12/2026, fecha de la siguiente reunión con los tutores.
-El sprint incluye las issues #23 a #28, asociadas al milestone M4, y su
-planificación y seguimiento figuran en `docs/sprint-05.md`.
+Las propuestas acordadas en la reunión del 27/11/2026 (aumentar el número de
+capas, añadir una capa final a modo de depósito e incorporar temperatura y
+radiación) se realizaron en el sprint 5, del 30/11/2026 al 22/12/2026, tras
+la reunión del 21/12/2026. Incluyó las issues #23 a #28, asociadas al
+milestone M4; su planificación, seguimiento y revisión figuran en
+`docs/sprint-05.md`.
 
-Objetivo del sprint 5: núcleo hidráulico ampliado con más capas, una capa
-final a modo de depósito y demanda de extracción dependiente de
-temperatura y radiación sintéticas, verificado con datos sintéticos. No
-incluye calibración, validación con parcelas, meteorología real ni
-temperatura del suelo.
+Resultado del sprint 5:
+- Perfil de cuatro capas con capa final a modo de depósito, salida
+  regulada por k_dep (nula de forma provisional) y ascenso simplificado.
+- Demanda de extracción calculada con temperatura y radiación sintéticas,
+  mediante una ley simplificada del proyecto, no calibrada.
+- Suite de 559 pruebas superadas con Python 3.11, 3.12 y 3.13.
+- Dieciséis ejecuciones con balance global cerrado y escenarios 11.4 a 11.7
+  verificados; informe en `docs/verificacion-nucleo-hidraulico.md` y
+  demostración en `notebooks/06_demostracion_nucleo_ampliado.ipynb`.
+- La verificación es sintética: no constituye calibración ni validación
+  con parcelas.
+
+La ley de ascenso y la escala tau_asc quedan como hipótesis sin validar. El
+siguiente sprint no está definido; se planificará según las directrices
+que se acuerden.
 
 La auditoría de datos reales continúa en #16. La meteorología de #11 y la
 ampliación Sentinel-2 de #12 permanecen en el backlog.
