@@ -25,3 +25,12 @@ con parcelas.
 - Las mejoras acordadas se registran como propuestas de evolución.
   Su alcance, estimación y criterios se concretan al planificar el sprint 5.
 - No se presentan como trabajo comprometido hasta entonces.
+
+## Estado de las propuestas (actualizado el 22/12/2026)
+1. Aumentar el número de capas: realizada en el sprint 5, con un perfil
+   sintético de cuatro capas verificado.
+2. Capa final a modo de depósito: realizada, con k_dep = 0 provisional y
+   ascenso simplificado; sin validar con datos reales.
+3. Temperatura y radiación: realizada con una ley simplificada y datos
+   sintéticos, sin calibrar.
+Seguimiento en `docs/sprint-05.md`.
