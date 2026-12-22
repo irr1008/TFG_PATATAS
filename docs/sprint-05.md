@@ -13,7 +13,10 @@
 - Responsable: irr1008.
 - Milestone asociado: M4 - Ampliar el núcleo hidráulico con capa depósito y
   forzantes ambientales.
-- Estado: planificado.
+- Fecha de cierre: 22/12/2026, tras la reunión con los tutores del
+  21/12/2026 (fecha objetivo).
+- Estado: cerrado el 22/12/2026 con el núcleo hidráulico v0.3. Los tutores
+  dieron el visto bueno al sprint en la reunión del 21/12/2026.
 
 ## Contexto
 
@@ -189,20 +192,114 @@ constituye evidencia del trabajo del sprint 5.
   El 11.5 no ejercita el depósito (RO, DP y ascenso nulos). Los
   parámetros y resultados son sintéticos: no constituye calibración ni
   validación con parcelas.
+- 21/12/2026: reunión con los tutores (`docs/registro-reunion-21-12-2026.md`).
+  Se presenta el incremento y los tutores dan el visto bueno al sprint y a
+  su cierre. Las dos preguntas de diseño (ley de ascenso y escala tau_asc)
+  no se consideran de especial importancia en este momento y se mantienen
+  como hipótesis del proyecto sin validar. El siguiente sprint no está
+  definido.
+- 22/12/2026: revisión y cierre del sprint (#28). Comprobación en copia
+  limpia sobre 052152a: 559 pruebas superadas, código de salida 0, con
+  Python 3.13.18 y pytest 8.4.2. Se revisa la coherencia entre diseño,
+  código, pruebas, informe y notebooks, y la ausencia de datos privados y
+  credenciales: los notebooks 02 a 06 se publican sin salidas y una
+  búsqueda en todo el repositorio de claves y de los datos privados de las
+  parcelas (municipio, variedad y coordenadas) no encontró coincidencias.
+  Se completan revisión, retrospectiva, evidencias, memoria y plan de
+  trabajo.
 
 ## Revisión
 
-Pendiente.
+Revisión realizada el 22/12/2026 sobre el commit 052152a.
+
+### Trabajo completado
+
+- #23: diseño v0.3 de la ampliación, con los criterios de los escenarios
+  11.4 y 11.7 corregidos tras simular el esquema.
+- #24: capa depósito con salida regulada por k_dep y ascenso con escala
+  tau_asc.
+- #25: entradas ambientales y demanda de extracción dependiente de
+  temperatura y radiación sintéticas.
+- #26: generador reproducible de la verificación ampliada y sección 13 del
+  informe.
+- #27: demostración sintética (notebook 06, sin salidas), README de
+  notebooks y guía de uso.
+- Evidencia: 559 pruebas superadas con Python 3.13.18, 3.12.3 y 3.11.18.
+  Las dieciséis ejecuciones cierran su balance global (residual inferior
+  a 8,3e-13 mm); los escenarios 11.4 y 11.7 coinciden con su referencia
+  analítica (error inferior a 1e-12 mm); el 11.5 cumple sus criterios
+  (7,916e-5 m³/m³ entre 75 y 37,5 s) y el 11.6 reproduce la demanda
+  acumulada de 3,736653 mm. Los escenarios 11.1 y 11.2 de v0.1 se
+  reproducen.
+
+### Trabajo parcial o no completado
+
+- El escenario 11.5 no ejercita el depósito: RO, DP y ascenso son nulos.
+- k_dep = 0 es una elección provisional; ni k_dep ni tau_asc son
+  parámetros medidos.
+- La ley de ascenso y la elección de tau_asc no se han validado; los
+  tutores no las consideraron de especial importancia en la reunión.
+- La ley de demanda es un cierre simplificado, sin viento, humedad ni
+  coeficiente de cultivo, y no está calibrada.
+- Sin calibración ni validación con parcelas, fuera del alcance.
+- Sin registro de dedicación real: las 33 h son una estimación.
+- Auditoría de datos reales (#16), meteorología (#11) y ampliación
+  Sentinel-2 (#12) siguen en el backlog.
+
+La limitación del sprint 4 sobre Python 3.11 y 3.12 queda resuelta para
+el núcleo ampliado: la suite se ejecutó con las tres versiones.
+
+### Incremento obtenido
+
+Núcleo hidráulico v0.3, independiente de Agrobioma v14, con perfil de
+cuatro capas, capa final a modo de depósito, ascenso simplificado y
+demanda por temperatura y radiación sintéticas, verificado con datos
+sintéticos. No es un modelo calibrado ni una herramienta de recomendación
+de riego.
 
 ## Retrospectiva
 
-Pendiente.
+### Qué ha funcionado
+
+- Respetar el orden de dependencias #23 -> #24 -> #25 -> #26 -> #27 -> #28.
+- Simular el esquema antes de fijar los criterios de los escenarios 11.4 y
+  11.7, y corregirlos en el diseño en lugar de cambiar los umbrales.
+- Comparar con referencias analíticas, además de cerrar la masa.
+- Reutilizar el generador de verificación en el notebook para que
+  coincida con pruebas e informe.
+- Documentar de forma explícita lo que cada escenario no demuestra.
+
+### Problemas encontrados
+
+- Entre el 30/11 y el 15/12 no hubo commits: el trabajo se hizo en local
+  durante los exámenes y no hay evidencias intermedias verificables.
+- No se registró la dedicación real, pese a la mejora propuesta en el
+  sprint 4.
+- El notebook 06 se publicó primero con salidas y se corrigió en la
+  revisión; una inserción en el README mezcló las secciones de las
+  demostraciones y también se corrigió.
+- El escenario 11.5 resultó no ejercitar el depósito.
+
+### Mejoras
+
+- Publicar commits intermedios aunque el trabajo sea parcial.
+- Revisar antes de publicar que los notebooks no llevan salidas.
+- Comprobar al definir los escenarios que ejercitan el proceso que
+  pretenden verificar.
 
 ## Evidencias
 
-- Comprobación de partida: 443 pruebas superadas sobre 5156e69 el
-  30/11/2026, con Python 3.13.18 y pytest 8.4.2. Notebook de trabajo de
-  Colab conservado fuera del repositorio.
-- Evidencias del trabajo del sprint 5: pendientes de registrar tras su
-  publicación, con el commit, la fecha, el número de pruebas y las
-  versiones.
+- Issues: #23 a #28; el detalle de ejecución se registra en cada issue.
+- Diseño: `docs/diseño-ampliacion-nucleo-hidraulico.md` (v0.3; commits
+  3b134f7 y 334982e).
+- Código y pruebas: `src/modelo_fisico/` y `tests/`. Comprobaciones: 82cea7f
+  (495 pruebas), cbb4f84 (549), 3522748 (559, tres versiones de Python) y
+  052152a (559, copia limpia, Python 3.13.18 y pytest 8.4.2).
+- Verificación: `docs/verificacion-nucleo-hidraulico.md`, sección 13;
+  generador `src/modelo_fisico/verificacion_ampliada.py`.
+- Demostración: `notebooks/06_demostracion_nucleo_ampliado.ipynb` (sin
+  salidas), ejecutada desde GitHub sobre 3e5ef43.
+- Documentación: `docs/uso-nucleo-hidraulico.md`, `notebooks/README.md`.
+- Reunión: `docs/registro-reunion-21-12-2026.md`.
+- Memoria: `docs/memoria/nucleo-hidraulico-ampliado-sprint-5.md`.
+- Comprobación de partida: 443 pruebas sobre 5156e69 (30/11/2026).
